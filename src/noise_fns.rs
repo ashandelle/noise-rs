@@ -27,6 +27,18 @@ pub trait NoiseFn<T, const DIM: usize> {
     fn get(&self, point: [T; DIM]) -> f64;
 }
 
+pub trait NoiseFn2<T> {
+    fn getc(&self, x: T, y: T) -> f64;
+}
+
+pub trait NoiseFn3<T> {
+    fn getc(&self, x: T, y: T, z: T) -> f64;
+}
+
+pub trait NoiseFn4<T> {
+    fn getc(&self, x: T, y: T, z: T, w: T) -> f64;
+}
+
 impl<T, M, const DIM: usize> NoiseFn<T, DIM> for &M
 where
     M: NoiseFn<T, DIM> + ?Sized,
@@ -44,6 +56,36 @@ where
     #[inline]
     fn get(&self, point: [T; DIM]) -> f64 {
         M::get(self, point)
+    }
+}
+
+impl<T, M> NoiseFn2<T> for M
+where
+    M: NoiseFn<T, 2> + ?Sized,
+{
+    #[inline]
+    fn getc(&self, x: T, y: T) -> f64 {
+        M::get(self, [x, y])
+    }
+}
+
+impl<T, M> NoiseFn3<T> for M
+where
+    M: NoiseFn<T, 3> + ?Sized,
+{
+    #[inline]
+    fn getc(&self, x: T, y: T, z: T) -> f64 {
+        M::get(self, [x, y, z])
+    }
+}
+
+impl<T, M> NoiseFn4<T> for M
+where
+    M: NoiseFn<T, 4> + ?Sized,
+{
+    #[inline]
+    fn getc(&self, x: T, y: T, z: T, w: T) -> f64 {
+        M::get(self, [x, y, z, w])
     }
 }
 
