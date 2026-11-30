@@ -6,4 +6,5 @@ pub mod simplex;
 pub mod spheres;
 pub mod super_simplex;
 pub mod value;
+pub mod white;
 pub mod worley;
