@@ -230,3 +230,7 @@ required-features = ["images"]
 [[example]]
 name = "spheres"
 required-features = ["images"]
+
+[[example]]
+name = "white"
+required-features = ["images"]
