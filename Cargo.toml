@@ -31,6 +31,10 @@ criterion = { version = "0.5.1", features = ["html_reports"] }
 rand = { version = "0.9", default-features = true }
 rand_pcg = "0.9"
 
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
 [[bench]]
 name = "open_simplex"
 harness = false
