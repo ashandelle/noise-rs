@@ -56,11 +56,11 @@ where
     NH: NoiseHasher + ?Sized,
 {
     fn get_point(index: usize, whole: Vector2<isize>) -> Vector2<f64> {
-        get_vec2(index) + whole.numcast().unwrap()
+        get_vec2(index) + whole.as_f64()
     }
 
     let cell = point.floor_to_isize();
-    let floor = cell.numcast().unwrap();
+    let floor = cell.as_f64();
     let frac = point - floor;
 
     let half = frac.map(|x| x > 0.5);
@@ -140,11 +140,11 @@ where
     NH: NoiseHasher + ?Sized,
 {
     fn get_point(index: usize, whole: Vector3<isize>) -> Vector3<f64> {
-        get_vec3(index) + whole.numcast().unwrap()
+        get_vec3(index) + whole.as_f64()
     }
 
     let cell = point.floor_to_isize();
-    let floor = cell.numcast().unwrap();
+    let floor = cell.as_f64();
     let frac = point - floor;
 
     let half = frac.map(|x| x > 0.5);
@@ -248,11 +248,11 @@ where
     NH: NoiseHasher + ?Sized,
 {
     fn get_point(index: usize, whole: Vector4<isize>) -> Vector4<f64> {
-        get_vec4(index) + whole.numcast().unwrap()
+        get_vec4(index) + whole.as_f64()
     }
 
     let cell = point.floor_to_isize();
-    let floor = cell.numcast().unwrap();
+    let floor = cell.as_f64();
     let frac = point - floor;
 
     let half = frac.map(|x| x > 0.5);

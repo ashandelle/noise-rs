@@ -62,13 +62,13 @@ where
     const SCALE_FACTOR: f64 = 2.0 / f64::consts::SQRT_2;
 
     let corner = point.floor_to_isize();
-    let distance = point - corner.numcast().unwrap();
+    let distance = point - corner.as_f64();
 
     macro_rules! call_gradient(
         ($x:expr, $y:expr) => {
             {
-                let offset = Vector2::new($x, $y);
-                let point = distance - offset.numcast().unwrap();
+                let offset = Vector2::<isize>::new($x, $y);
+                let point = distance - offset.as_f64();
 
                 match hasher.hash(&(corner + offset).into_array()) & 0b11 {
                     0 =>  point.x + point.y, // ( 1,  1)
@@ -116,13 +116,13 @@ where
     const SCALE_FACTOR: f64 = 1.154_700_538_379_251_5;
 
     let corner = point.floor_to_isize();
-    let distance = point - corner.numcast().unwrap();
+    let distance = point - corner.as_f64();
 
     macro_rules! call_gradient(
         ($x:expr, $y:expr, $z:expr) => {
             {
-                let offset = Vector3::new($x, $y, $z);
-                let point = distance - offset.numcast().unwrap();
+                let offset = Vector3::<isize>::new($x, $y, $z);
+                let point = distance - offset.as_f64();
 
                 match hasher.hash(&(corner + offset).into_array()) & 0b1111 {
                     0  | 12 =>  point.x + point.y, // ( 1,  1,  0)
@@ -185,13 +185,13 @@ where
     const SCALE_FACTOR: f64 = 1.0; // 1/(sqrt(N)/2), N=4 -> 2/sqrt(4) -> 2/2 -> 1
 
     let corner = point.floor_to_isize();
-    let distance = point - corner.numcast().unwrap();
+    let distance = point - corner.as_f64();
 
     macro_rules! call_gradient(
         ($x:expr, $y:expr, $z:expr, $w:expr) => {
             {
-                let offset = Vector4::new($x, $y, $z, $w);
-                let point = distance - offset.numcast().unwrap();
+                let offset = Vector4::<isize>::new($x, $y, $z, $w);
+                let point = distance - offset.as_f64();
 
                 match hasher.hash(&(corner + offset).into_array()) & 0b11111 {
                     0  | 28 =>  point.x + point.y + point.z, // ( 1,  1,  1,  0)

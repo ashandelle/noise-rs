@@ -23,7 +23,7 @@ where
     }
 
     let corner = point.floor_to_isize();
-    let floored = corner.numcast().unwrap();
+    let floored = corner.as_f64();
     let distance = point - floored;
 
     macro_rules! call_surflet(
@@ -31,7 +31,7 @@ where
             {
                 let offset = Vector2::new($x, $y);
                 let index = hasher.hash(&(corner + offset).into_array());
-                surflet(index, distance - offset.numcast().unwrap())
+                surflet(index, distance - offset.as_f64())
             }
         }
     );
@@ -65,7 +65,7 @@ where
     }
 
     let corner = point.floor_to_isize();
-    let floored = corner.numcast().unwrap();
+    let floored = corner.as_f64();
     let distance = point - floored;
 
     macro_rules! call_surflet(
@@ -73,7 +73,7 @@ where
             {
                 let offset = Vector3::new($x, $y, $z);
                 let index = hasher.hash(&(corner + offset).into_array());
-                surflet(index, distance - offset.numcast().unwrap())
+                surflet(index, distance - offset.as_f64())
             }
         }
     );
@@ -111,7 +111,7 @@ where
     }
 
     let corner = point.floor_to_isize();
-    let floored = corner.numcast().unwrap();
+    let floored = corner.as_f64();
     let distance = point - floored;
 
     macro_rules! call_surflet(
@@ -119,7 +119,7 @@ where
             {
                 let offset = Vector4::new($x, $y, $z, $w);
                 let index = hasher.hash(&(corner + offset).into_array());
-                surflet(index, distance - offset.numcast().unwrap())
+                surflet(index, distance - offset.as_f64())
             }
         }
     );

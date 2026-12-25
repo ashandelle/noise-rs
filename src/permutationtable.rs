@@ -58,7 +58,7 @@ impl NoiseHasher for PermutationTable {
             .iter()
             .map(|&a| (a & 0xff) as usize)
             .reduce(|a, b| self.values[a] as usize ^ b)
-            .unwrap();
+            .unwrap_or(0);
         self.values[index] as usize
     }
 }

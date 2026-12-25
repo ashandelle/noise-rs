@@ -128,10 +128,10 @@ impl ColorGradient {
         let mut color = Color::default();
 
         // If there are no colors in the gradient, return black
-        if !self.gradient_points.is_empty() {
+        if let (Some(first), Some(last)) = (self.gradient_points.first(), self.gradient_points.last()) {
             match () {
-                _ if pos < self.domain.min => color = self.gradient_points.first().unwrap().color,
-                _ if pos > self.domain.max => color = self.gradient_points.last().unwrap().color,
+                _ if pos < self.domain.min => color = first.color,
+                _ if pos > self.domain.max => color = last.color,
                 _ => {
                     for points in self.gradient_points.windows(2) {
                         if (points[0].pos <= pos) && (points[1].pos > pos) {

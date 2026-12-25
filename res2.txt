@@ -1,0 +1,529 @@
+running 4 tests
+test permutationtable::tests::test_negative_params ... ignored
+test permutationtable::tests::test_random_seed ... ignored
+test utils::color_gradient::tests::color_gradient_1 ... ignored
+test utils::color_gradient::tests::linerp_color_1 ... ignored
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running benches\open_simplex.rs (target\release\build\noise/81756171ec9f46c1\out\open_simplex-81756171ec9f46c1.exe)
+Gnuplot not found, using plotters backend
+open simplex 2d         time:   [16.268 ns 16.350 ns 16.458 ns]
+                        change: [-2.5724% -1.6925% -0.8032%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+
+open simplex 3d         time:   [36.969 ns 37.260 ns 37.537 ns]
+                        change: [+4.4873% +5.6528% +6.9122%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 6 outliers among 100 measurements (6.00%)
+  6 (6.00%) low mild
+
+open simplex 4d         time:   [50.394 ns 50.937 ns 51.478 ns]
+                        change: [+19.903% +21.699% +23.398%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+open simplex 2d (64x64) time:   [74.506 µs 74.789 µs 75.049 µs]
+                        change: [+1.5644% +2.6051% +3.6536%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 10 outliers among 100 measurements (10.00%)
+  5 (5.00%) low severe
+  5 (5.00%) low mild
+
+open simplex 3d (64x64) time:   [120.68 µs 121.72 µs 123.28 µs]
+                        change: [+0.4306% +1.8172% +3.2053%] (p = 0.01 < 0.05)
+                        Change within noise threshold.
+
+open simplex 4d (64x64) time:   [271.92 µs 273.49 µs 275.09 µs]
+                        change: [+10.661% +11.864% +13.163%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) high mild
+  2 (2.00%) high severe
+
+     Running benches\perlin.rs (target\release\build\noise/dbcbb66af7be3932\out\perlin-dbcbb66af7be3932.exe)
+Gnuplot not found, using plotters backend
+perlin 1d               time:   [7.2248 ns 7.2310 ns 7.2375 ns]
+                        change: [+8.3716% +9.1226% +9.8512%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 16 outliers among 100 measurements (16.00%)
+  5 (5.00%) high mild
+  11 (11.00%) high severe
+
+perlin 2d               time:   [13.880 ns 13.946 ns 14.032 ns]
+                        change: [-2.5979% -1.5198% -0.3612%] (p = 0.01 < 0.05)
+                        Change within noise threshold.
+
+perlin 3d               time:   [30.290 ns 30.451 ns 30.648 ns]
+                        change: [-8.4361% -7.7171% -6.9588%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+perlin 4d               time:   [62.470 ns 63.270 ns 64.109 ns]
+                        change: [-8.9230% -7.9934% -7.1095%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+perlin 2d (64x64)       time:   [39.310 µs 39.365 µs 39.429 µs]
+                        change: [-9.9138% -9.3626% -8.7310%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 9 outliers among 100 measurements (9.00%)
+  3 (3.00%) high mild
+  6 (6.00%) high severe
+
+perlin 3d (64x64)       time:   [81.248 µs 82.336 µs 83.649 µs]
+                        change: [-23.898% -22.905% -21.946%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+perlin 4d (64x64)       time:   [186.49 µs 188.73 µs 190.64 µs]
+                        change: [-14.499% -13.532% -12.615%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+     Running benches\perlin_surflet.rs (target\release\build\noise/373cc6ba1428cbbd\out\perlin_surflet-373cc6ba1428cbbd.exe)
+Gnuplot not found, using plotters backend
+perlin surflet 2d       time:   [12.418 ns 12.625 ns 12.839 ns]
+                        change: [+2.4918% +3.7186% +4.9845%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+perlin surflet 3d       time:   [23.323 ns 23.621 ns 23.883 ns]
+                        change: [-0.4821% +0.8250% +2.0524%] (p = 0.20 > 0.05)
+                        No change in performance detected.
+
+perlin surflet 4d       time:   [54.999 ns 55.448 ns 55.848 ns]
+                        change: [+3.9136% +5.1101% +6.1722%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+perlin surflet 2d (64x64)
+                        time:   [47.693 µs 47.879 µs 48.114 µs]
+                        change: [-2.0813% -0.6767% +0.5798%] (p = 0.29 > 0.05)
+                        No change in performance detected.
+
+perlin surflet 3d (64x64)
+                        time:   [69.781 µs 70.017 µs 70.309 µs]
+                        change: [+2.7837% +3.8215% +4.9231%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+perlin surflet 4d (64x64)
+                        time:   [147.46 µs 148.10 µs 148.98 µs]
+                        change: [+3.8177% +5.2096% +6.4525%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+     Running benches\simplex.rs (target\release\build\noise/262c593d4a0b84d3\out\simplex-262c593d4a0b84d3.exe)
+Gnuplot not found, using plotters backend
+simplex 2d              time:   [19.201 ns 19.477 ns 19.762 ns]
+                        change: [+2.9048% +3.8380% +4.6994%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 18 outliers among 100 measurements (18.00%)
+  13 (13.00%) low severe
+  1 (1.00%) low mild
+  3 (3.00%) high mild
+  1 (1.00%) high severe
+
+simplex 3d              time:   [36.295 ns 36.382 ns 36.492 ns]
+                        change: [-5.5589% -4.4238% -3.2340%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+simplex 4d              time:   [58.839 ns 58.983 ns 59.166 ns]
+                        change: [-0.7489% +0.1344% +0.9708%] (p = 0.76 > 0.05)
+                        No change in performance detected.
+Found 20 outliers among 100 measurements (20.00%)
+  8 (8.00%) low severe
+  2 (2.00%) low mild
+  4 (4.00%) high mild
+  6 (6.00%) high severe
+
+simplex 2d (64x64)      time:   [86.078 µs 86.183 µs 86.307 µs]
+                        change: [+1.9198% +2.5741% +3.1901%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 6 outliers among 100 measurements (6.00%)
+  2 (2.00%) low severe
+  4 (4.00%) low mild
+
+simplex 3d (64x64)      time:   [170.28 µs 171.36 µs 172.40 µs]
+                        change: [+7.2512% +8.3218% +9.4415%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+simplex 4d (64x64)      time:   [241.40 µs 243.29 µs 245.00 µs]
+                        change: [+10.057% +11.482% +12.896%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+     Running benches\super_simplex.rs (target\release\build\noise/7f524bde112c65b7\out\super_simplex-7f524bde112c65b7.exe)
+Gnuplot not found, using plotters backend
+super simplex 2d        time:   [26.934 ns 26.964 ns 26.999 ns]
+                        change: [+0.9686% +1.6159% +2.2845%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+Found 13 outliers among 100 measurements (13.00%)
+  9 (9.00%) low severe
+  3 (3.00%) low mild
+  1 (1.00%) high severe
+
+super simplex 3d        time:   [31.798 ns 31.903 ns 32.022 ns]
+                        change: [+4.5238% +5.2567% +5.9907%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 12 outliers among 100 measurements (12.00%)
+  11 (11.00%) high mild
+  1 (1.00%) high severe
+
+super simplex 2d (64x64)
+                        time:   [77.937 µs 78.044 µs 78.177 µs]
+                        change: [+4.3789% +5.4120% +6.4289%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+super simplex 3d (64x64)
+                        time:   [144.58 µs 145.17 µs 145.68 µs]
+                        change: [-1.7199% -0.2587% +1.0686%] (p = 0.72 > 0.05)
+                        No change in performance detected.
+
+     Running benches\value.rs (target\release\build\noise/6a18f93ab186fee3\out\value-6a18f93ab186fee3.exe)
+Gnuplot not found, using plotters backend
+value 2d                time:   [15.963 ns 16.324 ns 16.825 ns]
+                        change: [-5.3592% -3.5019% -1.5311%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+value 3d                time:   [29.879 ns 30.424 ns 30.953 ns]
+                        change: [-2.8954% -1.3722% +0.1371%] (p = 0.08 > 0.05)
+                        No change in performance detected.
+
+value 4d                time:   [59.788 ns 60.253 ns 60.746 ns]
+                        change: [-5.1208% -3.9497% -2.8805%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+value 2d (64x64)        time:   [59.824 µs 61.709 µs 64.032 µs]
+                        change: [+8.5670% +10.570% +12.696%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 9 outliers among 100 measurements (9.00%)
+  6 (6.00%) high mild
+  3 (3.00%) high severe
+
+value 3d (64x64)        time:   [128.04 µs 129.43 µs 130.57 µs]
+                        change: [-5.4100% -4.2443% -2.9533%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+value 4d (64x64)        time:   [243.56 µs 244.26 µs 245.18 µs]
+                        change: [-0.6458% +0.8108% +2.2318%] (p = 0.28 > 0.05)
+                        No change in performance detected.
+
+     Running benches\worley_2d.rs (target\release\build\noise/af7d55aad4e933b8\out\worley_2d-af7d55aad4e933b8.exe)
+Gnuplot not found, using plotters backend
+worley 2d euclidean value
+                        time:   [17.555 ns 17.604 ns 17.666 ns]
+                        change: [+4.5200% +5.4332% +6.2487%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 18 outliers among 100 measurements (18.00%)
+  11 (11.00%) low severe
+  4 (4.00%) low mild
+  1 (1.00%) high mild
+  2 (2.00%) high severe
+
+worley 2d euclidean distance
+                        time:   [16.163 ns 16.307 ns 16.472 ns]
+                        change: [+6.5006% +7.8007% +9.1430%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+worley 2d squared value time:   [16.738 ns 16.832 ns 16.899 ns]
+                        change: [+13.021% +14.045% +15.101%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+worley 2d squared distance
+                        time:   [16.115 ns 16.147 ns 16.182 ns]
+                        change: [+27.412% +28.696% +29.971%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 11 outliers among 100 measurements (11.00%)
+  8 (8.00%) high mild
+  3 (3.00%) high severe
+
+worley 2d manhattan value
+                        time:   [14.428 ns 14.635 ns 14.816 ns]
+                        change: [+0.2489% +1.4359% +2.6878%] (p = 0.02 < 0.05)
+                        Change within noise threshold.
+
+worley 2d manhattan distance
+                        time:   [12.206 ns 12.422 ns 12.674 ns]
+                        change: [+0.2280% +2.3393% +4.6414%] (p = 0.03 < 0.05)
+                        Change within noise threshold.
+Found 16 outliers among 100 measurements (16.00%)
+  11 (11.00%) low mild
+  2 (2.00%) high mild
+  3 (3.00%) high severe
+
+worley 2d chebyshev value
+                        time:   [16.188 ns 16.421 ns 16.643 ns]
+                        change: [+2.1497% +3.2800% +4.2669%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 30 outliers among 100 measurements (30.00%)
+  3 (3.00%) low severe
+  8 (8.00%) low mild
+  10 (10.00%) high mild
+  9 (9.00%) high severe
+
+worley 2d chebyshev distance
+                        time:   [13.064 ns 13.097 ns 13.131 ns]
+                        change: [-3.6145% -2.5747% -1.6210%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 27 outliers among 100 measurements (27.00%)
+  16 (16.00%) low mild
+  9 (9.00%) high mild
+  2 (2.00%) high severe
+
+worley 2d euclidean value (64x64)
+                        time:   [182.01 µs 182.42 µs 182.87 µs]
+                        change: [-4.0537% -3.3169% -2.6110%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 8 outliers among 100 measurements (8.00%)
+  1 (1.00%) low mild
+  3 (3.00%) high mild
+  4 (4.00%) high severe
+
+worley 2d euclidean distance (64x64)
+                        time:   [183.33 µs 185.65 µs 187.96 µs]
+                        change: [+2.3686% +3.6870% +4.9204%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+worley 2d squared value (64x64)
+                        time:   [92.378 µs 92.823 µs 93.383 µs]
+                        change: [-5.9648% -4.2302% -2.5227%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 2d squared distance (64x64)
+                        time:   [91.865 µs 92.738 µs 93.557 µs]
+                        change: [-5.1374% -4.1818% -3.3265%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 2d manhattan value (64x64)
+                        time:   [182.64 µs 184.74 µs 187.27 µs]
+                        change: [-3.1334% -2.0191% -1.0187%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 2d manhattan distance (64x64)
+                        time:   [180.59 µs 182.38 µs 184.01 µs]
+                        change: [-6.7560% -5.2885% -3.9920%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 2d chebyshev value (64x64)
+                        time:   [175.90 µs 176.93 µs 177.88 µs]
+                        change: [-5.0223% -3.1052% -1.4516%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 2d chebyshev distance (64x64)
+                        time:   [157.44 µs 159.44 µs 161.79 µs]
+                        change: [-5.5589% -4.2364% -2.7228%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+     Running benches\worley_3d.rs (target\release\build\noise/32e1cd92c62ccf84\out\worley_3d-32e1cd92c62ccf84.exe)
+Gnuplot not found, using plotters backend
+worley 3d euclidean value
+                        time:   [22.013 ns 22.303 ns 22.632 ns]
+                        change: [+5.2604% +7.1549% +8.8042%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 3d euclidean distance
+                        time:   [17.926 ns 18.143 ns 18.383 ns]
+                        change: [+5.8586% +7.4613% +9.0429%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+worley 3d squared value time:   [20.455 ns 20.675 ns 20.903 ns]
+                        change: [+8.8160% +10.016% +11.240%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+
+worley 3d squared distance
+                        time:   [17.456 ns 17.512 ns 17.557 ns]
+                        change: [-14.370% -11.879% -9.4728%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 13 outliers among 100 measurements (13.00%)
+  8 (8.00%) low severe
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+  2 (2.00%) high severe
+
+worley 3d manhattan value
+                        time:   [93.625 ns 93.924 ns 94.303 ns]
+                        change: [-24.838% -23.655% -22.504%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 15 outliers among 100 measurements (15.00%)
+  12 (12.00%) high mild
+  3 (3.00%) high severe
+
+worley 3d manhattan distance
+                        time:   [97.207 ns 97.924 ns 98.548 ns]
+                        change: [-19.539% -18.529% -17.455%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 3d chebyshev value
+                        time:   [22.951 ns 23.161 ns 23.418 ns]
+                        change: [-10.495% -8.8006% -6.9782%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 5 outliers among 100 measurements (5.00%)
+  1 (1.00%) high mild
+  4 (4.00%) high severe
+
+worley 3d chebyshev distance
+                        time:   [20.027 ns 20.102 ns 20.195 ns]
+                        change: [-26.687% -25.667% -24.698%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 8 outliers among 100 measurements (8.00%)
+  6 (6.00%) low mild
+  2 (2.00%) high mild
+
+worley 3d euclidean value (64x64)
+                        time:   [359.54 µs 362.36 µs 365.02 µs]
+                        change: [-16.407% -15.474% -14.488%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 22 outliers among 100 measurements (22.00%)
+  8 (8.00%) low severe
+  4 (4.00%) low mild
+  4 (4.00%) high mild
+  6 (6.00%) high severe
+
+worley 3d euclidean distance (64x64)
+                        time:   [328.42 µs 328.98 µs 329.68 µs]
+                        change: [-21.085% -19.884% -18.636%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 14 outliers among 100 measurements (14.00%)
+  2 (2.00%) high mild
+  12 (12.00%) high severe
+
+worley 3d squared value (64x64)
+                        time:   [129.53 µs 131.00 µs 132.21 µs]
+                        change: [-19.750% -18.546% -17.341%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 3d squared distance (64x64)
+                        time:   [111.66 µs 111.78 µs 111.91 µs]
+                        change: [-28.286% -27.074% -25.889%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 8 outliers among 100 measurements (8.00%)
+  3 (3.00%) high mild
+  5 (5.00%) high severe
+
+worley 3d manhattan value (64x64)
+                        time:   [374.96 µs 378.63 µs 382.76 µs]
+                        change: [-21.925% -20.326% -18.841%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 3d manhattan distance (64x64)
+                        time:   [387.93 µs 388.31 µs 388.76 µs]
+                        change: [-15.008% -14.002% -12.979%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 13 outliers among 100 measurements (13.00%)
+  5 (5.00%) low severe
+  4 (4.00%) low mild
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+
+worley 3d chebyshev value (64x64)
+                        time:   [331.91 µs 333.72 µs 335.17 µs]
+                        change: [-17.765% -16.641% -15.467%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 3d chebyshev distance (64x64)
+                        time:   [304.69 µs 305.75 µs 307.03 µs]
+                        change: [-22.380% -20.818% -19.362%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+     Running benches\worley_4d.rs (target\release\build\noise/151ba044b16720a6\out\worley_4d-151ba044b16720a6.exe)
+Gnuplot not found, using plotters backend
+worley 4d euclidean value
+                        time:   [297.41 ns 298.32 ns 299.21 ns]
+                        change: [-12.360% -11.453% -10.593%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+
+worley 4d euclidean distance
+                        time:   [290.49 ns 291.24 ns 292.18 ns]
+                        change: [-9.3326% -8.5061% -7.6850%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 4d squared value time:   [25.627 ns 25.790 ns 25.995 ns]
+                        change: [-10.060% -8.9024% -7.8039%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 4d squared distance
+                        time:   [21.603 ns 21.817 ns 22.032 ns]
+                        change: [-24.219% -23.315% -22.388%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+worley 4d manhattan value
+                        time:   [238.91 ns 239.40 ns 240.01 ns]
+                        change: [-4.8427% -3.8902% -2.8880%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 4d manhattan distance
+                        time:   [230.40 ns 232.73 ns 235.36 ns]
+                        change: [-8.8137% -7.8216% -6.8366%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 12 outliers among 100 measurements (12.00%)
+  2 (2.00%) high mild
+  10 (10.00%) high severe
+
+worley 4d chebyshev value
+                        time:   [273.85 ns 275.85 ns 277.80 ns]
+                        change: [-4.3380% -3.3651% -2.3875%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 4d chebyshev distance
+                        time:   [277.18 ns 278.19 ns 279.33 ns]
+                        change: [+1.2633% +2.3661% +3.3797%] (p = 0.00 < 0.05)
+                        Performance has regressed.
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+worley 4d euclidean value (64x64)
+                        time:   [697.43 µs 701.98 µs 706.04 µs]
+                        change: [-2.0045% -0.8281% +0.3977%] (p = 0.19 > 0.05)
+                        No change in performance detected.
+
+worley 4d euclidean distance (64x64)
+                        time:   [698.75 µs 700.97 µs 702.71 µs]
+                        change: [-3.1088% -1.8373% -0.5913%] (p = 0.01 < 0.05)
+                        Change within noise threshold.
+
+worley 4d squared value (64x64)
+                        time:   [120.11 µs 121.23 µs 122.37 µs]
+                        change: [-10.060% -8.8289% -7.6391%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 4d squared distance (64x64)
+                        time:   [110.66 µs 110.86 µs 111.09 µs]
+                        change: [-5.5155% -4.8213% -4.1416%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 4d manhattan value (64x64)
+                        time:   [778.42 µs 780.93 µs 784.06 µs]
+                        change: [-5.8606% -4.7740% -3.6682%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 15 outliers among 100 measurements (15.00%)
+  14 (14.00%) high mild
+  1 (1.00%) high severe
+
+worley 4d manhattan distance (64x64)
+                        time:   [801.11 µs 806.89 µs 813.73 µs]
+                        change: [-1.4259% -0.3088% +0.7100%] (p = 0.56 > 0.05)
+                        No change in performance detected.
+
+worley 4d chebyshev value (64x64)
+                        time:   [268.81 µs 270.45 µs 272.21 µs]
+                        change: [-4.8682% -3.6894% -2.4510%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+worley 4d chebyshev distance (64x64)
+                        time:   [247.04 µs 248.21 µs 249.49 µs]
+                        change: [-0.9450% -0.1683% +0.6666%] (p = 0.69 > 0.05)
+                        No change in performance detected.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild

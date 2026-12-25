@@ -8,7 +8,7 @@ where
     NH: NoiseHasher + ?Sized,
 {
     let corner = point.floor_to_isize();
-    let weight = (point - corner.numcast().unwrap()).map_quintic();
+    let weight = (point - corner.as_f64()).map_quintic();
 
     macro_rules! get(
         ($offset:expr) => {
@@ -37,7 +37,7 @@ where
     NH: NoiseHasher + ?Sized,
 {
     let corner = point.floor_to_isize();
-    let weight = (point - corner.numcast().unwrap()).map_quintic();
+    let weight = (point - corner.as_f64()).map_quintic();
 
     macro_rules! get(
         ($offset:expr) => {
@@ -78,7 +78,7 @@ where
     NH: NoiseHasher + ?Sized,
 {
     let corner = point.floor_to_isize();
-    let weight = (point - corner.numcast().unwrap()).map_quintic();
+    let weight = (point - corner.as_f64()).map_quintic();
 
     macro_rules! get(
         ($offset:expr) => {

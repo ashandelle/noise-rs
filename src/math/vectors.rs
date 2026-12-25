@@ -1,9 +1,47 @@
 use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign};
-use num_traits::{real::Real, Num, NumCast, One, Zero};
+use num_traits::{real::Real, Num, One, Zero};
+use pastey::paste;
 
 macro_rules! replace_expr {
     ($_t:tt $sub:ident) => {
         $sub
+    };
+}
+
+macro_rules! as_type {
+    ($type_name:ident, [$($dim:ident),*], $type:ty) => {};
+    ($type_name:ident, [$($dim:ident),*], $type:ty, $($rest:ty),*) => {
+        as_type!(@next $type_name, [$($dim),*], $type, $($rest),*);
+
+        as_type!($type_name, [$($dim),*], $($rest),*);
+    };
+    (@next $type_name:ident, [$($dim:ident),*], $type_a:ty, $type_b:ty) => {
+        as_type!(@def $type_name, [$($dim),*], $type_a, $type_b);
+    };
+    (@next $type_name:ident, [$($dim:ident),*], $type_a:ty, $type_b:ty, $($rest:ty),*) => {
+        as_type!(@def $type_name, [$($dim),*], $type_a, $type_b);
+
+        as_type!(@next $type_name, [$($dim),*], $type_a, $($rest),*);
+    };
+    (@def $type_name:ident, [$($dim:ident),*], $type_a:ty, $type_b:ty) => {
+        paste!(
+            impl $type_name<$type_a> {
+                #[inline]
+                pub fn [<as_ $type_b>](self) -> $type_name<$type_b> {
+                    $type_name::<$type_b> {
+                        $($dim: self.$dim as $type_b,)+
+                    }
+                }
+            }
+            impl $type_name<$type_b> {
+                #[inline]
+                pub fn [<as_ $type_a>](self) -> $type_name<$type_a> {
+                    $type_name::<$type_a> {
+                        $($dim: self.$dim as $type_a,)+
+                    }
+                }
+            }
+        );
     };
 }
 
@@ -19,17 +57,6 @@ macro_rules! vector_type {
             #[inline]
             pub fn new($($dim: T),+) -> Self {
                 Self { $($dim),+ }
-            }
-
-            #[inline]
-            pub fn numcast<D>(self) -> Option<$type_name<D>>
-            where
-                T: NumCast,
-                D: NumCast,
-            {
-                Some($type_name::new(
-                    $(D::from(self.$dim)?,)+
-                ))
             }
         }
 
@@ -149,20 +176,6 @@ macro_rules! vector_type {
             }
 
             #[inline]
-            pub fn floor_to_isize(self) -> $type_name<isize>
-            where
-                T: Real,
-            {
-                $type_name {
-                    $($dim: if self.$dim <= T::zero() {
-                        <isize as NumCast>::from(self.$dim).unwrap() - 1
-                    } else {
-                        <isize as NumCast>::from(self.$dim).unwrap()
-                    }),+
-                }
-            }
-
-            #[inline]
             pub fn sum(self) -> T
             where
                 T: Zero + AddAssign,
@@ -189,6 +202,21 @@ macro_rules! vector_type {
             {
                 $type_name::<U> {
                     $($dim: f(self.$dim),)+
+                }
+            }
+        }
+
+        as_type!($type_name, [$($dim),+], u8, u16, u32, u64, usize, i8, i16, i32, i64, isize, f32, f64);
+
+        impl $type_name<f64> {
+            #[inline]
+            pub fn floor_to_isize(self) -> $type_name<isize> {
+                $type_name {
+                    $($dim: if self.$dim <= 0.0 {
+                        self.$dim as isize - 1
+                    } else {
+                        self.$dim as isize
+                    }),+
                 }
             }
         }

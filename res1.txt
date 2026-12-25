@@ -1,0 +1,422 @@
+running 4 tests
+test permutationtable::tests::test_negative_params ... ignored
+test permutationtable::tests::test_random_seed ... ignored
+test utils::color_gradient::tests::color_gradient_1 ... ignored
+test utils::color_gradient::tests::linerp_color_1 ... ignored
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running benches\open_simplex.rs (target\release\build\noise/db78bb104a9896eb\out\open_simplex-db78bb104a9896eb.exe)
+Gnuplot not found, using plotters backend
+open simplex 2d         time:   [16.977 ns 17.118 ns 17.257 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+
+open simplex 3d         time:   [34.863 ns 35.248 ns 35.667 ns]
+
+open simplex 4d         time:   [42.178 ns 42.814 ns 43.527 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+open simplex 2d (64x64) time:   [72.216 µs 73.214 µs 74.173 µs]
+
+open simplex 3d (64x64) time:   [121.91 µs 123.23 µs 124.65 µs]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+open simplex 4d (64x64) time:   [238.52 µs 240.67 µs 243.01 µs]
+
+     Running benches\perlin.rs (target\release\build\noise/84582161dc61fc2b\out\perlin-84582161dc61fc2b.exe)
+Gnuplot not found, using plotters backend
+perlin 1d               time:   [6.6554 ns 6.7414 ns 6.8304 ns]
+Found 11 outliers among 100 measurements (11.00%)
+  4 (4.00%) high mild
+  7 (7.00%) high severe
+
+perlin 2d               time:   [14.543 ns 14.693 ns 14.814 ns]
+Found 23 outliers among 100 measurements (23.00%)
+  13 (13.00%) low severe
+  5 (5.00%) low mild
+  2 (2.00%) high mild
+  3 (3.00%) high severe
+
+perlin 3d               time:   [33.144 ns 33.364 ns 33.560 ns]
+Found 31 outliers among 100 measurements (31.00%)
+  14 (14.00%) low severe
+  4 (4.00%) low mild
+  7 (7.00%) high mild
+  6 (6.00%) high severe
+
+perlin 4d               time:   [70.455 ns 70.542 ns 70.648 ns]
+Found 13 outliers among 100 measurements (13.00%)
+  2 (2.00%) low mild
+  8 (8.00%) high mild
+  3 (3.00%) high severe
+
+perlin 2d (64x64)       time:   [43.273 µs 43.432 µs 43.618 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) low mild
+  1 (1.00%) high mild
+
+perlin 3d (64x64)       time:   [110.15 µs 110.89 µs 111.59 µs]
+
+perlin 4d (64x64)       time:   [216.82 µs 217.41 µs 218.06 µs]
+Found 26 outliers among 100 measurements (26.00%)
+  9 (9.00%) low severe
+  7 (7.00%) low mild
+  8 (8.00%) high mild
+  2 (2.00%) high severe
+
+     Running benches\perlin_surflet.rs (target\release\build\noise/d4f1961e5aae0d4e\out\perlin_surflet-d4f1961e5aae0d4e.exe)
+Gnuplot not found, using plotters backend
+perlin surflet 2d       time:   [12.079 ns 12.192 ns 12.294 ns]
+Found 13 outliers among 100 measurements (13.00%)
+  5 (5.00%) low severe
+  5 (5.00%) low mild
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+perlin surflet 3d       time:   [23.532 ns 23.631 ns 23.740 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  3 (3.00%) low mild
+  3 (3.00%) high mild
+  1 (1.00%) high severe
+
+perlin surflet 4d       time:   [52.348 ns 52.729 ns 53.119 ns]
+Found 2 outliers among 100 measurements (2.00%)
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+
+perlin surflet 2d (64x64)
+                        time:   [49.919 µs 50.101 µs 50.332 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  3 (3.00%) high mild
+  2 (2.00%) high severe
+
+perlin surflet 3d (64x64)
+                        time:   [67.701 µs 68.272 µs 68.717 µs]
+
+perlin surflet 4d (64x64)
+                        time:   [145.11 µs 146.06 µs 147.30 µs]
+Found 18 outliers among 100 measurements (18.00%)
+  12 (12.00%) low mild
+  3 (3.00%) high mild
+  3 (3.00%) high severe
+
+     Running benches\simplex.rs (target\release\build\noise/b307d3de9c23897d\out\simplex-b307d3de9c23897d.exe)
+Gnuplot not found, using plotters backend
+simplex 2d              time:   [19.118 ns 19.317 ns 19.504 ns]
+Found 15 outliers among 100 measurements (15.00%)
+  8 (8.00%) high mild
+  7 (7.00%) high severe
+
+simplex 3d              time:   [38.070 ns 38.577 ns 39.077 ns]
+
+simplex 4d              time:   [59.316 ns 59.402 ns 59.517 ns]
+Found 20 outliers among 100 measurements (20.00%)
+  9 (9.00%) low severe
+  7 (7.00%) low mild
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+
+simplex 2d (64x64)      time:   [83.472 µs 83.599 µs 83.732 µs]
+Found 12 outliers among 100 measurements (12.00%)
+  4 (4.00%) high mild
+  8 (8.00%) high severe
+
+simplex 3d (64x64)      time:   [152.02 µs 153.18 µs 154.55 µs]
+
+simplex 4d (64x64)      time:   [213.95 µs 216.38 µs 218.63 µs]
+
+     Running benches\super_simplex.rs (target\release\build\noise/05dd8cb3cf934748\out\super_simplex-05dd8cb3cf934748.exe)
+Gnuplot not found, using plotters backend
+super simplex 2d        time:   [26.040 ns 26.192 ns 26.345 ns]
+
+super simplex 3d        time:   [30.219 ns 30.298 ns 30.394 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+
+super simplex 2d (64x64)
+                        time:   [72.441 µs 72.725 µs 73.096 µs]
+
+super simplex 3d (64x64)
+                        time:   [142.91 µs 144.58 µs 146.28 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+
+     Running benches\value.rs (target\release\build\noise/32d1a97b215b4819\out\value-32d1a97b215b4819.exe)
+Gnuplot not found, using plotters backend
+value 2d                time:   [16.110 ns 16.454 ns 16.813 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+value 3d                time:   [31.782 ns 32.009 ns 32.209 ns]
+
+value 4d                time:   [63.112 ns 63.537 ns 63.916 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  1 (1.00%) low mild
+  3 (3.00%) high mild
+
+value 2d (64x64)        time:   [55.602 µs 56.235 µs 56.787 µs]
+
+value 3d (64x64)        time:   [130.93 µs 131.34 µs 131.74 µs]
+Found 20 outliers among 100 measurements (20.00%)
+  12 (12.00%) low severe
+  2 (2.00%) low mild
+  3 (3.00%) high mild
+  3 (3.00%) high severe
+
+value 4d (64x64)        time:   [242.51 µs 245.46 µs 248.56 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+     Running benches\worley_2d.rs (target\release\build\noise/23bef446a0a63d3f\out\worley_2d-23bef446a0a63d3f.exe)
+Gnuplot not found, using plotters backend
+worley 2d euclidean value
+                        time:   [16.381 ns 16.454 ns 16.532 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) high mild
+  2 (2.00%) high severe
+
+worley 2d euclidean distance
+                        time:   [15.171 ns 15.243 ns 15.329 ns]
+Found 26 outliers among 100 measurements (26.00%)
+  16 (16.00%) low severe
+  4 (4.00%) high mild
+  6 (6.00%) high severe
+
+worley 2d squared value time:   [14.491 ns 14.569 ns 14.653 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  7 (7.00%) high mild
+
+worley 2d squared distance
+                        time:   [12.721 ns 12.919 ns 13.095 ns]
+
+worley 2d manhattan value
+                        time:   [14.506 ns 14.532 ns 14.561 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+worley 2d manhattan distance
+                        time:   [12.307 ns 12.409 ns 12.527 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) high mild
+  1 (1.00%) high severe
+
+worley 2d chebyshev value
+                        time:   [15.443 ns 15.522 ns 15.610 ns]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+worley 2d chebyshev distance
+                        time:   [13.456 ns 13.568 ns 13.693 ns]
+Found 6 outliers among 100 measurements (6.00%)
+  6 (6.00%) high mild
+
+worley 2d euclidean value (64x64)
+                        time:   [188.66 µs 190.52 µs 192.49 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 2d euclidean distance (64x64)
+                        time:   [182.10 µs 184.13 µs 185.89 µs]
+
+worley 2d squared value (64x64)
+                        time:   [101.21 µs 102.36 µs 103.29 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+worley 2d squared distance (64x64)
+                        time:   [95.042 µs 95.945 µs 96.868 µs]
+Found 23 outliers among 100 measurements (23.00%)
+  7 (7.00%) low severe
+  13 (13.00%) low mild
+  3 (3.00%) high mild
+
+worley 2d manhattan value (64x64)
+                        time:   [195.51 µs 196.21 µs 196.90 µs]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+
+worley 2d manhattan distance (64x64)
+                        time:   [187.20 µs 188.40 µs 189.77 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+worley 2d chebyshev value (64x64)
+                        time:   [173.78 µs 174.76 µs 175.78 µs]
+Found 11 outliers among 100 measurements (11.00%)
+  8 (8.00%) high mild
+  3 (3.00%) high severe
+
+worley 2d chebyshev distance (64x64)
+                        time:   [166.33 µs 167.52 µs 168.66 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
+     Running benches\worley_3d.rs (target\release\build\noise/a746492acd51d0c6\out\worley_3d-a746492acd51d0c6.exe)
+Gnuplot not found, using plotters backend
+worley 3d euclidean value
+                        time:   [20.873 ns 21.216 ns 21.554 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) high mild
+  1 (1.00%) high severe
+
+worley 3d euclidean distance
+                        time:   [17.664 ns 17.930 ns 18.194 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 3d squared value time:   [18.400 ns 18.512 ns 18.629 ns]
+Found 5 outliers among 100 measurements (5.00%)
+  5 (5.00%) high mild
+
+worley 3d squared distance
+                        time:   [19.510 ns 19.867 ns 20.222 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+
+worley 3d manhattan value
+                        time:   [118.88 ns 120.25 ns 121.64 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  4 (4.00%) high mild
+  3 (3.00%) high severe
+
+worley 3d manhattan distance
+                        time:   [116.51 ns 118.20 ns 119.84 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 3d chebyshev value
+                        time:   [25.423 ns 25.790 ns 26.164 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 3d chebyshev distance
+                        time:   [26.023 ns 26.355 ns 26.722 ns]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+worley 3d euclidean value (64x64)
+                        time:   [430.28 µs 434.45 µs 438.63 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  2 (2.00%) low mild
+  3 (3.00%) high mild
+
+worley 3d euclidean distance (64x64)
+                        time:   [422.46 µs 426.61 µs 430.61 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 3d squared value (64x64)
+                        time:   [153.90 µs 155.74 µs 157.53 µs]
+Found 2 outliers among 100 measurements (2.00%)
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+
+worley 3d squared distance (64x64)
+                        time:   [151.35 µs 154.00 µs 156.44 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  4 (4.00%) high mild
+
+worley 3d manhattan value (64x64)
+                        time:   [469.50 µs 477.56 µs 486.51 µs]
+Found 14 outliers among 100 measurements (14.00%)
+  4 (4.00%) low mild
+  6 (6.00%) high mild
+  4 (4.00%) high severe
+
+worley 3d manhattan distance (64x64)
+                        time:   [448.88 µs 453.61 µs 458.51 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 3d chebyshev value (64x64)
+                        time:   [393.84 µs 398.87 µs 403.88 µs]
+
+worley 3d chebyshev distance (64x64)
+                        time:   [376.43 µs 382.44 µs 388.69 µs]
+Found 2 outliers among 100 measurements (2.00%)
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+
+     Running benches\worley_4d.rs (target\release\build\noise/66ffd4beba80bdf7\out\worley_4d-66ffd4beba80bdf7.exe)
+Gnuplot not found, using plotters backend
+worley 4d euclidean value
+                        time:   [332.39 ns 335.98 ns 339.57 ns]
+Found 5 outliers among 100 measurements (5.00%)
+  5 (5.00%) high mild
+
+worley 4d euclidean distance
+                        time:   [314.57 ns 317.39 ns 320.37 ns]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+worley 4d squared value time:   [28.175 ns 28.514 ns 28.878 ns]
+
+worley 4d squared distance
+                        time:   [28.460 ns 28.736 ns 29.041 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 4d manhattan value
+                        time:   [247.53 ns 250.25 ns 253.16 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+worley 4d manhattan distance
+                        time:   [249.94 ns 252.43 ns 254.99 ns]
+
+worley 4d chebyshev value
+                        time:   [279.59 ns 282.82 ns 286.51 ns]
+Found 6 outliers among 100 measurements (6.00%)
+  5 (5.00%) high mild
+  1 (1.00%) high severe
+
+worley 4d chebyshev distance
+                        time:   [261.23 ns 262.45 ns 263.85 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  4 (4.00%) high mild
+
+worley 4d euclidean value (64x64)
+                        time:   [686.90 µs 692.66 µs 699.25 µs]
+Found 10 outliers among 100 measurements (10.00%)
+  10 (10.00%) high mild
+
+worley 4d euclidean distance (64x64)
+                        time:   [673.95 µs 678.43 µs 683.93 µs]
+
+worley 4d squared value (64x64)
+                        time:   [128.96 µs 129.75 µs 130.68 µs]
+
+worley 4d squared distance (64x64)
+                        time:   [116.71 µs 117.44 µs 118.29 µs]
+Found 13 outliers among 100 measurements (13.00%)
+  1 (1.00%) low mild
+  5 (5.00%) high mild
+  7 (7.00%) high severe
+
+worley 4d manhattan value (64x64)
+                        time:   [824.75 µs 835.28 µs 845.80 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  5 (5.00%) high mild
+
+worley 4d manhattan distance (64x64)
+                        time:   [823.90 µs 829.69 µs 836.18 µs]
+Found 12 outliers among 100 measurements (12.00%)
+  7 (7.00%) high mild
+  5 (5.00%) high severe
+
+worley 4d chebyshev value (64x64)
+                        time:   [280.75 µs 284.77 µs 288.54 µs]
+
+worley 4d chebyshev distance (64x64)
+                        time:   [248.45 µs 249.09 µs 249.77 µs]
+Found 11 outliers among 100 measurements (11.00%)
+  4 (4.00%) low mild
+  7 (7.00%) high mild

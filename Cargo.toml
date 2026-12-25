@@ -20,6 +20,7 @@ rand = { version = "0.9", default-features = false }
 rand_xorshift = "0.4"
 image = { version = "0.25.5", optional = true }
 num-traits = "0.2"
+pastey = "0.2.3"
 
 [features]
 default = []

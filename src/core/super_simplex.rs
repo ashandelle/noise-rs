@@ -94,7 +94,7 @@ where
 
     // Get base point of simplex and barycentric coordinates in simplex space
     let simplex_base_point_i = simplex_point.floor_to_isize();
-    let simplex_base_point = simplex_base_point_i.numcast().unwrap();
+    let simplex_base_point = simplex_base_point_i.as_f64();
     let simplex_rel_coords = simplex_point - simplex_base_point;
 
     // Create index to lookup table from barycentric coordinates
@@ -114,11 +114,11 @@ where
     let mut value = 0.0;
 
     for lattice_lookup in &LATTICE_LOOKUP_2D[index..index + 4] {
-        let dpos = real_rel_coords + Vector2::from(lattice_lookup.1).numcast().unwrap();
+        let dpos = real_rel_coords + Vector2::from(lattice_lookup.1);
         let attn = (2.0 / 3.0) - dpos.magnitude_squared();
         if attn > 0.0 {
             let lattice_point =
-                simplex_base_point_i + Vector2::from(lattice_lookup.0).numcast().unwrap();
+                simplex_base_point_i + Vector2::from(lattice_lookup.0).as_isize();
             let gradient = Vector2::from(gradient::grad2(hasher.hash(&lattice_point.into_array())));
             value += attn.powi(4) * gradient.dot(dpos);
         }
@@ -139,10 +139,10 @@ where
 
     // Get base point of simplex and barycentric coordinates in simplex space
     let simplex_base_point_i = simplex_point.floor_to_isize();
-    let simplex_base_point = simplex_base_point_i.numcast().unwrap();
+    let simplex_base_point = simplex_base_point_i.as_f64();
     let simplex_rel_coords = simplex_point - simplex_base_point;
     let second_simplex_base_point_i = second_simplex_point.floor_to_isize();
-    let second_simplex_base_point = second_simplex_base_point_i.numcast().unwrap();
+    let second_simplex_base_point = second_simplex_base_point_i.as_f64();
     let second_simplex_rel_coords = second_simplex_point - second_simplex_base_point;
 
     // Create indices to lookup table from barycentric coordinates
@@ -176,11 +176,11 @@ where
 
     // Sum contributions from first lattice
     for &lattice_lookup in &LATTICE_LOOKUP_3D[index..index + 4] {
-        let dpos = simplex_rel_coords - Vector3::from(lattice_lookup).numcast().unwrap();
+        let dpos = simplex_rel_coords - Vector3::from(lattice_lookup).as_f64();
         let attn = 0.75 - dpos.magnitude_squared();
         if attn > 0.0 {
             let lattice_point =
-                simplex_base_point_i + Vector3::from(lattice_lookup).numcast().unwrap();
+                simplex_base_point_i + Vector3::from(lattice_lookup).as_isize();
             let gradient = Vector3::from(gradient::grad3(hasher.hash(&lattice_point.into_array())));
             value += attn.powi(4) * gradient.dot(dpos);
         }
@@ -188,11 +188,11 @@ where
 
     // Sum contributions from second lattice
     for &lattice_lookup in &LATTICE_LOOKUP_3D[second_index..second_index + 4] {
-        let dpos = second_simplex_rel_coords - Vector3::from(lattice_lookup).numcast().unwrap();
+        let dpos = second_simplex_rel_coords - Vector3::from(lattice_lookup).as_f64();
         let attn = 0.75 - dpos.magnitude_squared();
         if attn > 0.0 {
             let lattice_point =
-                second_simplex_base_point_i + Vector3::from(lattice_lookup).numcast().unwrap();
+                second_simplex_base_point_i + Vector3::from(lattice_lookup).as_isize();
             let gradient = Vector3::from(gradient::grad3(hasher.hash(&lattice_point.into_array())));
             value += attn.powi(4) * gradient.dot(dpos);
         }

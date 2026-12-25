@@ -3,20 +3,16 @@ use crate::{
     math::vectors::{Vector2, Vector3, Vector4},
     permutationtable::NoiseHasher,
 };
-use num_traits::{Float, NumCast};
 
 // Skew Value
 //
 //     sqrt(n + 1) - 1
 // F = ---------------
 //            n
-fn skew_factor<F>(n: usize) -> F
-where
-    F: Float,
-{
-    let n: F = NumCast::from(n).unwrap();
+fn skew_factor(n: usize) -> f64 {
+    let n = n as f64;
 
-    ((n + F::one()).sqrt() - F::one()) / n
+    ((n + 1.0).sqrt() - 1.0) / n
 }
 
 //  Unskew Value
@@ -24,13 +20,10 @@ where
 //     1 - 1 / sqrt(n + 1)
 // G = -------------------
 //             n
-fn unskew_factor<F>(n: usize) -> F
-where
-    F: Float,
-{
-    let n: F = NumCast::from(n).unwrap();
+fn unskew_factor(n: usize) -> f64{
+    let n = n as f64;
 
-    (F::one() - (F::one() / (n + F::one()).sqrt())) / n
+    (1.0 - (1.0 / (n + 1.0).sqrt())) / n
 }
 
 /// The simplex noise code was adapted from code by Stefan Gustavson,
@@ -68,7 +61,7 @@ where
     let skew = point.sum() * skew_factor;
     let skewed = point + skew;
     let cell = skewed.floor_to_isize();
-    let floor = cell.numcast().unwrap();
+    let floor = cell.as_f64();
 
     let unskew: f64 = floor.sum() * unskew_factor;
     // Unskew the cell origin back to (x,y) space
@@ -98,7 +91,7 @@ where
 
     // Calculate gradient indexes for each corner
     let gi0 = hasher.hash(&cell.into_array());
-    let gi1 = hasher.hash(&(cell + order.numcast().unwrap()).into_array());
+    let gi1 = hasher.hash(&(cell + order.as_isize()).into_array());
     let gi2 = hasher.hash(&(cell + 1).into_array());
 
     struct SurfletComponents {
@@ -180,7 +173,7 @@ where
     let skew = point.sum() * skew_factor;
     let skewed = point + skew;
     let cell = skewed.floor_to_isize();
-    let floor = cell.numcast().unwrap();
+    let floor = cell.as_f64();
 
     let unskew: f64 = floor.sum() * unskew_factor;
     /* Unskew the cell origin back to (x,y,z) space */
@@ -221,8 +214,8 @@ where
      * a step of (0,0,1) in (i,j,k) means a step of (-c,-c,1-c) in (x,y,z), where
      * c = 1/6.   */
 
-    let offset2 = offset1 - order1.numcast().unwrap() + unskew_factor;
-    let offset3 = offset1 - order2.numcast().unwrap() + 2.0 * unskew_factor;
+    let offset2 = offset1 - order1.as_f64() + unskew_factor;
+    let offset3 = offset1 - order2.as_f64() + 2.0 * unskew_factor;
     let offset4 = offset1 - Vector3::one() + 3.0 * unskew_factor;
 
     // Calculate gradient indexes for each corner
@@ -318,7 +311,7 @@ where
     let skew = point.sum() * skew_factor;
     let skewed = point + skew;
     let cell: Vector4<isize> = skewed.floor_to_isize();
-    let floor = cell.numcast().unwrap();
+    let floor = cell.as_f64();
 
     // Factor for 4D unskewing
     let unskew: f64 = floor.sum() * unskew_factor;
@@ -348,19 +341,19 @@ where
     // impossible. Only the 24 indices which have non-zero entries make any sense.
     // We use a thresholding to set the coordinates in turn from the largest magnitude.
     // The number 3 in the "simplex" array is at the position of the largest coordinate.
-    let order1 = Vector4::from(SIMPLEX[c]).map(|n| if n >= 3 { 1 } else { 0 });
+    let order1: Vector4<isize> = Vector4::from(SIMPLEX[c]).map(|n| if n >= 3 { 1 } else { 0 });
     // The number 2 in the "simplex" array is at the second largest coordinate.
-    let order2 = Vector4::from(SIMPLEX[c]).map(|n| if n >= 2 { 1 } else { 0 });
+    let order2: Vector4<isize> = Vector4::from(SIMPLEX[c]).map(|n| if n >= 2 { 1 } else { 0 });
     // The number 1 in the "simplex" array is at the second smallest coordinate.
-    let order3 = Vector4::from(SIMPLEX[c]).map(|n| if n >= 1 { 1 } else { 0 });
+    let order3: Vector4<isize> = Vector4::from(SIMPLEX[c]).map(|n| if n >= 1 { 1 } else { 0 });
     // The fifth corner has all coordinate offsets = 1, so no need to look that up.
 
     // Offsets for second corner in (x,y,z,w) coords
-    let offset2 = offset1 - order1.numcast().unwrap() + unskew_factor;
+    let offset2 = offset1 - order1.as_f64() + unskew_factor;
     // Offsets for third corner in (x,y,z,w) coords
-    let offset3 = offset1 - order2.numcast().unwrap() + 2.0 * unskew_factor;
+    let offset3 = offset1 - order2.as_f64() + 2.0 * unskew_factor;
     // Offsets for fourth corner in (x,y,z,w) coords
-    let offset4 = offset1 - order3.numcast().unwrap() + 3.0 * unskew_factor;
+    let offset4 = offset1 - order3.as_f64() + 3.0 * unskew_factor;
     // Offsets for last corner in (x,y,z,w) coords
     let offset5 = offset1 - 1.0 + 4.0 * unskew_factor;
 
