@@ -29,7 +29,7 @@ where
     let stretched = point.map(|v| v + stretch_offset);
 
     // Floor to get grid coordinates of rhombus (stretched square) cell origin.
-    let stretched_floor = stretched.floor_to_isize().numcast().unwrap();
+    let stretched_floor = stretched.floor_to_i64().numcast().unwrap();
 
     // Skew out to get actual coordinates of rhombus origin. We'll need these later.
     let squish_offset = stretched_floor.sum() * SQUISH_CONSTANT;
@@ -49,7 +49,7 @@ where
             {
                 let offset = Vector2::new($x, $y);
                 let vertex = stretched_floor + offset;
-                let index = hasher.hash(&vertex.numcast().unwrap().into_array());
+                let index = hasher.hash_u8(&vertex.numcast().unwrap().into_array()) as usize;
                 let dpos = rel_pos - (SQUISH_CONSTANT * offset.sum()) - offset;
 
                 surflet(index, dpos)
@@ -110,7 +110,7 @@ where
 
     // Floor to get simplectic honeycomb coordinates of rhombohedron
     // (stretched cube) super-cell origin.
-    let stretched_floor = stretched.floor_to_isize().numcast().unwrap();
+    let stretched_floor = stretched.floor_to_i64().numcast().unwrap();
 
     // Skew out to get actual coordinates of rhombohedron origin. We'll need
     // these later.
@@ -131,7 +131,7 @@ where
             {
                 let offset = Vector3::new($x, $y, $z);
                 let vertex = stretched_floor + offset;
-                let index = hasher.hash(&vertex.numcast().unwrap().into_array());
+                let index = hasher.hash_u8(&vertex.numcast().unwrap().into_array()) as usize;
                 let dpos = rel_pos - (SQUISH_CONSTANT * offset.sum()) - offset;
 
                 surflet(index, dpos)
@@ -221,7 +221,7 @@ where
 
     // Floor to get simplectic honeycomb coordinates of rhombo-hypercube
     // super-cell origin.
-    let stretched_floor = stretched.floor_to_isize().numcast().unwrap();
+    let stretched_floor = stretched.floor_to_i64().numcast().unwrap();
 
     // Skew out to get actual coordinates of stretched rhombo-hypercube origin.
     // We'll need these later.
@@ -244,7 +244,7 @@ where
             {
                 let offset = Vector4::new($x, $y, $z, $w);
                 let vertex = stretched_floor + offset;
-                let index = hasher.hash(&vertex.numcast().unwrap().into_array());
+                let index = hasher.hash_u8(&vertex.numcast().unwrap().into_array()) as usize;
                 let dpos = rel_pos - (SQUISH_CONSTANT * offset.sum()) - offset;
 
                 surflet(index, dpos)

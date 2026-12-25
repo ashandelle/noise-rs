@@ -7,13 +7,13 @@ pub fn value_2d<NH>(point: Vector2<f64>, hasher: &NH) -> f64
 where
     NH: NoiseHasher + ?Sized,
 {
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let weight = (point - corner.numcast().unwrap()).map_quintic();
 
     macro_rules! get(
         ($offset:expr) => {
             {
-               hasher.hash(&(corner + $offset).into_array()) as f64 / 255.0
+               hasher.hash_u8(&(corner + $offset).into_array()) as f64 / 255.0
             }
         }
     );
@@ -36,13 +36,13 @@ pub fn value_3d<NH>(point: Vector3<f64>, hasher: &NH) -> f64
 where
     NH: NoiseHasher + ?Sized,
 {
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let weight = (point - corner.numcast().unwrap()).map_quintic();
 
     macro_rules! get(
         ($offset:expr) => {
             {
-               hasher.hash(&(corner + $offset).into_array()) as f64 / 255.0
+               hasher.hash_u8(&(corner + $offset).into_array()) as f64 / 255.0
             }
         }
     );
@@ -77,13 +77,13 @@ pub fn value_4d<NH>(point: Vector4<f64>, hasher: &NH) -> f64
 where
     NH: NoiseHasher + ?Sized,
 {
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let weight = (point - corner.numcast().unwrap()).map_quintic();
 
     macro_rules! get(
         ($offset:expr) => {
             {
-               hasher.hash(&(corner + $offset).into_array()) as f64 / 255.0
+               hasher.hash_u8(&(corner + $offset).into_array()) as f64 / 255.0
             }
         }
     );

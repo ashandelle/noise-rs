@@ -20,14 +20,14 @@ where
     // 1/(sqrt(N)/2), N=1 -> 2/sqrt(1) -> 2
     const SCALE_FACTOR: f64 = 2.0;
 
-    let corner = point.floor() as isize;
+    let corner = point.floor() as i64;
     let distance = point - corner as f64;
 
     macro_rules! call_gradient(
         ($x_offset:expr) => {
             {
                 let offset = distance - $x_offset as f64;
-                match hasher.hash(&[corner + $x_offset]) & 0b1 {
+                match hasher.hash_u8(&[corner + $x_offset]) & 0b1 {
                     0 =>  offset, // ( 1 )
                     1 => -offset, // (-1 )
                     _ => unreachable!(),
@@ -61,7 +61,7 @@ where
     // 1/(sqrt(N)/2), N=2 -> 2/sqrt(2)
     const SCALE_FACTOR: f64 = 2.0 / f64::consts::SQRT_2;
 
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let distance = point - corner.numcast().unwrap();
 
     macro_rules! call_gradient(
@@ -70,7 +70,7 @@ where
                 let offset = Vector2::new($x, $y);
                 let point = distance - offset.numcast().unwrap();
 
-                match hasher.hash(&(corner + offset).into_array()) & 0b11 {
+                match hasher.hash_u8(&(corner + offset).into_array()) & 0b11 {
                     0 =>  point.x + point.y, // ( 1,  1)
                     1 => -point.x + point.y, // (-1,  1)
                     2 =>  point.x - point.y, // ( 1, -1)
@@ -115,7 +115,7 @@ where
     // 2/sqrt(3) = 1.1547005383792515290182975610039149112952035025402537520372046529
     const SCALE_FACTOR: f64 = 1.154_700_538_379_251_5;
 
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let distance = point - corner.numcast().unwrap();
 
     macro_rules! call_gradient(
@@ -124,7 +124,7 @@ where
                 let offset = Vector3::new($x, $y, $z);
                 let point = distance - offset.numcast().unwrap();
 
-                match hasher.hash(&(corner + offset).into_array()) & 0b1111 {
+                match hasher.hash_u8(&(corner + offset).into_array()) & 0b1111 {
                     0  | 12 =>  point.x + point.y, // ( 1,  1,  0)
                     1  | 13 => -point.x + point.y, // (-1,  1,  0)
                     2  =>  point.x - point.y, // ( 1, -1,  0)
@@ -184,7 +184,7 @@ where
     // range of (-1, 1).
     const SCALE_FACTOR: f64 = 1.0; // 1/(sqrt(N)/2), N=4 -> 2/sqrt(4) -> 2/2 -> 1
 
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let distance = point - corner.numcast().unwrap();
 
     macro_rules! call_gradient(
@@ -193,7 +193,7 @@ where
                 let offset = Vector4::new($x, $y, $z, $w);
                 let point = distance - offset.numcast().unwrap();
 
-                match hasher.hash(&(corner + offset).into_array()) & 0b11111 {
+                match hasher.hash_u8(&(corner + offset).into_array()) & 0b11111 {
                     0  =>  point.x + point.y + point.z, // ( 1,  1,  1,  0)
                     1  => -point.x + point.y + point.z, // (-1,  1,  1,  0)
                     2  =>  point.x - point.y + point.z, // ( 1, -1,  1,  0)

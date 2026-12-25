@@ -55,21 +55,21 @@ where
     F: Fn(&[f64], &[f64]) -> f64,
     NH: NoiseHasher + ?Sized,
 {
-    fn get_point(index: usize, whole: Vector2<isize>) -> Vector2<f64> {
+    fn get_point(index: usize, whole: Vector2<i64>) -> Vector2<f64> {
         get_vec2(index) + whole.numcast().unwrap()
     }
 
-    let cell = point.floor_to_isize();
+    let cell = point.floor_to_i64();
     let floor = cell.numcast().unwrap();
     let frac = point - floor;
 
     let half = frac.map(|x| x > 0.5);
 
-    let near = half.map(|x| x as isize) + cell;
-    let far = half.map(|x| !x as isize) + cell;
+    let near = half.map(|x| x as i64) + cell;
+    let far = half.map(|x| !x as i64) + cell;
 
     let mut seed_cell = near;
-    let seed_index = hasher.hash(&near.into_array());
+    let seed_index = hasher.hash_u8(&near.into_array()) as usize;
     let seed_point = get_point(seed_index, near);
     let mut distance = distance_function(&point.into_array(), &seed_point.into_array());
 
@@ -79,7 +79,7 @@ where
         [$x:expr, $y:expr] => {
             {
                 let test_point = Vector2::from([$x, $y]);
-                let index = hasher.hash(&test_point.into_array());
+                let index = hasher.hash_u8(&test_point.into_array()) as usize;
                 let offset = get_point(index, test_point);
                 let cur_distance = distance_function(&point.into_array(), &offset.into_array());
                 if cur_distance < distance {
@@ -104,7 +104,7 @@ where
 
     let value = match return_type {
         ReturnType::Distance => distance,
-        ReturnType::Value => hasher.hash(&seed_cell.into_array()) as f64 / 255.0,
+        ReturnType::Value => hasher.hash_u8(&seed_cell.into_array()) as f64 / 255.0,
     };
 
     value * 2.0 - 1.0
@@ -139,21 +139,21 @@ where
     F: Fn(&[f64], &[f64]) -> f64,
     NH: NoiseHasher + ?Sized,
 {
-    fn get_point(index: usize, whole: Vector3<isize>) -> Vector3<f64> {
+    fn get_point(index: usize, whole: Vector3<i64>) -> Vector3<f64> {
         get_vec3(index) + whole.numcast().unwrap()
     }
 
-    let cell = point.floor_to_isize();
+    let cell = point.floor_to_i64();
     let floor = cell.numcast().unwrap();
     let frac = point - floor;
 
     let half = frac.map(|x| x > 0.5);
 
-    let near = half.map(|x| x as isize) + cell;
-    let far = half.map(|x| !x as isize) + cell;
+    let near = half.map(|x| x as i64) + cell;
+    let far = half.map(|x| !x as i64) + cell;
 
     let mut seed_cell = near;
-    let seed_index = hasher.hash(&near.into_array());
+    let seed_index = hasher.hash_u8(&near.into_array()) as usize;
     let seed_point = get_point(seed_index, near);
     let mut distance = distance_function(&point.into_array(), &seed_point.into_array());
 
@@ -163,7 +163,7 @@ where
         [$x:expr, $y:expr, $z:expr] => {
             {
                 let test_point = Vector3::from([$x, $y, $z]);
-                let index = hasher.hash(&test_point.into_array());
+                let index = hasher.hash_u8(&test_point.into_array()) as usize;
                 let offset = get_point(index, test_point);
                 let cur_distance = distance_function(&point.into_array(), &offset.into_array());
                 if cur_distance < distance {
@@ -200,7 +200,7 @@ where
 
     let value = match return_type {
         ReturnType::Distance => distance,
-        ReturnType::Value => hasher.hash(&seed_cell.into_array()) as f64 / 255.0,
+        ReturnType::Value => hasher.hash_u8(&seed_cell.into_array()) as f64 / 255.0,
     };
 
     value * 2.0 - 1.0
@@ -247,21 +247,21 @@ where
     F: Fn(&[f64], &[f64]) -> f64,
     NH: NoiseHasher + ?Sized,
 {
-    fn get_point(index: usize, whole: Vector4<isize>) -> Vector4<f64> {
+    fn get_point(index: usize, whole: Vector4<i64>) -> Vector4<f64> {
         get_vec4(index) + whole.numcast().unwrap()
     }
 
-    let cell = point.floor_to_isize();
+    let cell = point.floor_to_i64();
     let floor = cell.numcast().unwrap();
     let frac = point - floor;
 
     let half = frac.map(|x| x > 0.5);
 
-    let near = half.map(|x| x as isize) + cell;
-    let far = half.map(|x| !x as isize) + cell;
+    let near = half.map(|x| x as i64) + cell;
+    let far = half.map(|x| !x as i64) + cell;
 
     let mut seed_cell = near;
-    let seed_index = hasher.hash(&near.into_array());
+    let seed_index = hasher.hash_u8(&near.into_array()) as usize;
     let seed_point = get_point(seed_index, near);
     let mut distance = distance_function(&point.into_array(), &seed_point.into_array());
 
@@ -271,7 +271,7 @@ where
         [$x:expr, $y:expr, $z:expr, $w:expr] => {
             {
                 let test_point = Vector4::from([$x, $y, $z, $w]);
-                let index = hasher.hash(&test_point.into_array());
+                let index = hasher.hash_u8(&test_point.into_array()) as usize;
                 let offset = get_point(index, test_point);
                 let cur_distance = distance_function(&point.into_array(), &offset.into_array());
                 if cur_distance < distance {
@@ -333,7 +333,7 @@ where
 
     let value = match return_type {
         ReturnType::Distance => distance,
-        ReturnType::Value => hasher.hash(&seed_cell.into_array()) as f64 / 255.0,
+        ReturnType::Value => hasher.hash_u8(&seed_cell.into_array()) as f64 / 255.0,
     };
 
     value * 2.0 - 1.0

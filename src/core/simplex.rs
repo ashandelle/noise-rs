@@ -67,7 +67,7 @@ where
     // Skew the input space to determine which simplex cell we're in
     let skew = point.sum() * skew_factor;
     let skewed = point + skew;
-    let cell = skewed.floor_to_isize();
+    let cell = skewed.floor_to_i64();
     let floor = cell.numcast().unwrap();
 
     let unskew: f64 = floor.sum() * unskew_factor;
@@ -97,9 +97,9 @@ where
     let offset3 = offset1 - 1.0 + 2.0 * unskew_factor;
 
     // Calculate gradient indexes for each corner
-    let gi0 = hasher.hash(&cell.into_array());
-    let gi1 = hasher.hash(&(cell + order.numcast().unwrap()).into_array());
-    let gi2 = hasher.hash(&(cell + 1).into_array());
+    let gi0 = hasher.hash_u8(&cell.into_array()) as usize;
+    let gi1 = hasher.hash_u8(&(cell + order.numcast().unwrap()).into_array()) as usize;
+    let gi2 = hasher.hash_u8(&(cell + 1).into_array()) as usize;
 
     struct SurfletComponents {
         value: f64,
@@ -179,7 +179,7 @@ where
     // let skew = (x + y + z) * f3; /* Very nice and simple skew factor for 3D */
     let skew = point.sum() * skew_factor;
     let skewed = point + skew;
-    let cell = skewed.floor_to_isize();
+    let cell = skewed.floor_to_i64();
     let floor = cell.numcast().unwrap();
 
     let unskew: f64 = floor.sum() * unskew_factor;
@@ -191,7 +191,7 @@ where
     /* For the 3D case, the simplex shape is a slightly irregular tetrahedron.
      * Determine which simplex we are in. */
     /* TODO: This code would benefit from a backport from the GLSL version! */
-    let (order1, order2): (Vector3<isize>, Vector3<isize>) = if offset1.x >= offset1.y {
+    let (order1, order2): (Vector3<i64>, Vector3<i64>) = if offset1.x >= offset1.y {
         if offset1.y >= offset1.z {
             /* X Y Z order */
             (Vector3::new(1, 0, 0), Vector3::new(1, 1, 0))
@@ -226,10 +226,10 @@ where
     let offset4 = offset1 - Vector3::one() + 3.0 * unskew_factor;
 
     // Calculate gradient indexes for each corner
-    let gi0 = hasher.hash(&cell.into_array());
-    let gi1 = hasher.hash(&(cell + order1).into_array());
-    let gi2 = hasher.hash(&(cell + order2).into_array());
-    let gi3 = hasher.hash(&(cell + 1).into_array());
+    let gi0 = hasher.hash_u8(&cell.into_array()) as usize;
+    let gi1 = hasher.hash_u8(&(cell + order1).into_array()) as usize;
+    let gi2 = hasher.hash_u8(&(cell + order2).into_array()) as usize;
+    let gi3 = hasher.hash_u8(&(cell + 1).into_array()) as usize;
 
     struct SurfletComponents {
         value: f64,
@@ -317,7 +317,7 @@ where
     // Factor for 4D skewing
     let skew = point.sum() * skew_factor;
     let skewed = point + skew;
-    let cell: Vector4<isize> = skewed.floor_to_isize();
+    let cell: Vector4<i64> = skewed.floor_to_i64();
     let floor = cell.numcast().unwrap();
 
     // Factor for 4D unskewing
@@ -365,11 +365,11 @@ where
     let offset5 = offset1 - 1.0 + 4.0 * unskew_factor;
 
     // Calculate gradient indexes for each corner
-    let gi0 = hasher.hash(&cell.into_array());
-    let gi1 = hasher.hash(&(cell + order1).into_array());
-    let gi2 = hasher.hash(&(cell + order2).into_array());
-    let gi3 = hasher.hash(&(cell + order3).into_array());
-    let gi4 = hasher.hash(&(cell + 1).into_array());
+    let gi0 = hasher.hash_u8(&cell.into_array()) as usize;
+    let gi1 = hasher.hash_u8(&(cell + order1).into_array()) as usize;
+    let gi2 = hasher.hash_u8(&(cell + order2).into_array()) as usize;
+    let gi3 = hasher.hash_u8(&(cell + order3).into_array()) as usize;
+    let gi4 = hasher.hash_u8(&(cell + 1).into_array()) as usize;
 
     struct SurfletComponents {
         value: f64,

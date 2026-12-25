@@ -93,7 +93,7 @@ where
     let simplex_point = point.map(|v| v + to_simplex_offset);
 
     // Get base point of simplex and barycentric coordinates in simplex space
-    let simplex_base_point_i = simplex_point.floor_to_isize();
+    let simplex_base_point_i = simplex_point.floor_to_i64();
     let simplex_base_point = simplex_base_point_i.numcast().unwrap();
     let simplex_rel_coords = simplex_point - simplex_base_point;
 
@@ -119,7 +119,7 @@ where
         if attn > 0.0 {
             let lattice_point =
                 simplex_base_point_i + Vector2::from(lattice_lookup.0).numcast().unwrap();
-            let gradient = Vector2::from(gradient::grad2(hasher.hash(&lattice_point.into_array())));
+            let gradient = Vector2::from(gradient::grad2(hasher.hash_u8(&lattice_point.into_array()) as usize));
             value += attn.powi(4) * gradient.dot(dpos);
         }
     }
@@ -138,10 +138,10 @@ where
     let second_simplex_point = simplex_point.map(|v| v + 512.5);
 
     // Get base point of simplex and barycentric coordinates in simplex space
-    let simplex_base_point_i = simplex_point.floor_to_isize();
+    let simplex_base_point_i = simplex_point.floor_to_i64();
     let simplex_base_point = simplex_base_point_i.numcast().unwrap();
     let simplex_rel_coords = simplex_point - simplex_base_point;
-    let second_simplex_base_point_i = second_simplex_point.floor_to_isize();
+    let second_simplex_base_point_i = second_simplex_point.floor_to_i64();
     let second_simplex_base_point = second_simplex_base_point_i.numcast().unwrap();
     let second_simplex_rel_coords = second_simplex_point - second_simplex_base_point;
 
@@ -181,7 +181,7 @@ where
         if attn > 0.0 {
             let lattice_point =
                 simplex_base_point_i + Vector3::from(lattice_lookup).numcast().unwrap();
-            let gradient = Vector3::from(gradient::grad3(hasher.hash(&lattice_point.into_array())));
+            let gradient = Vector3::from(gradient::grad3(hasher.hash_u8(&lattice_point.into_array()) as usize));
             value += attn.powi(4) * gradient.dot(dpos);
         }
     }
@@ -193,7 +193,7 @@ where
         if attn > 0.0 {
             let lattice_point =
                 second_simplex_base_point_i + Vector3::from(lattice_lookup).numcast().unwrap();
-            let gradient = Vector3::from(gradient::grad3(hasher.hash(&lattice_point.into_array())));
+            let gradient = Vector3::from(gradient::grad3(hasher.hash_u8(&lattice_point.into_array()) as usize));
             value += attn.powi(4) * gradient.dot(dpos);
         }
     }

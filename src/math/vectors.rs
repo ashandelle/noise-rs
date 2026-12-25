@@ -149,15 +149,15 @@ macro_rules! vector_type {
             }
 
             #[inline]
-            pub fn floor_to_isize(self) -> $type_name<isize>
+            pub fn floor_to_i64(self) -> $type_name<i64>
             where
                 T: Real,
             {
                 $type_name {
                     $($dim: if self.$dim <= T::zero() {
-                        <isize as NumCast>::from(self.$dim).unwrap() - 1
+                        <i64 as NumCast>::from(self.$dim).unwrap() - 1
                     } else {
-                        <isize as NumCast>::from(self.$dim).unwrap()
+                        <i64 as NumCast>::from(self.$dim).unwrap()
                     }),+
                 }
             }

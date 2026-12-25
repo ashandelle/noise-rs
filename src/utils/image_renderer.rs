@@ -132,32 +132,32 @@ impl ImageRenderer {
                 let mut light_intensity;
 
                 if self.light_enabled {
-                    let mut x_left_offset: isize = -1;
-                    let mut x_right_offset: isize = 1;
-                    let mut y_down_offset: isize = -1;
-                    let mut y_up_offset: isize = 1;
+                    let mut x_left_offset: i64 = -1;
+                    let mut x_right_offset: i64 = 1;
+                    let mut y_down_offset: i64 = -1;
+                    let mut y_up_offset: i64 = 1;
 
                     if self.wrap_enabled {
                         if x == 0 {
-                            x_left_offset = width as isize - 1;
+                            x_left_offset = width as i64 - 1;
                             x_right_offset = 1;
-                        } else if x == (width as isize - 1) as usize {
+                        } else if x == (width as i64 - 1) as usize {
                             x_left_offset = -1;
-                            x_right_offset = width as isize - 1;
+                            x_right_offset = width as i64 - 1;
                         }
 
                         if y == 0 {
-                            y_down_offset = height as isize - 1;
+                            y_down_offset = height as i64 - 1;
                             y_up_offset = 1;
-                        } else if y == (height as isize - 1) as usize {
+                        } else if y == (height as i64 - 1) as usize {
                             y_down_offset = -1;
-                            y_up_offset = height as isize - 1;
+                            y_up_offset = height as i64 - 1;
                         }
                     } else {
                         if x == 0 {
                             x_left_offset = 0;
                             x_right_offset = 1;
-                        } else if x == (width as isize - 1) as usize {
+                        } else if x == (width as i64 - 1) as usize {
                             x_left_offset = -1;
                             x_right_offset = 0;
                         }
@@ -165,17 +165,17 @@ impl ImageRenderer {
                         if y == 0 {
                             y_down_offset = 0;
                             y_up_offset = 1;
-                        } else if y == (height as isize - 1) as usize {
+                        } else if y == (height as i64 - 1) as usize {
                             y_down_offset = -1;
                             y_up_offset = 0;
                         }
                     }
 
                     let pc = point;
-                    let pl = noise_map[((x as isize + x_left_offset) as usize, y)];
-                    let pr = noise_map[((x as isize + x_right_offset) as usize, y)];
-                    let pd = noise_map[(x, (y as isize + y_down_offset) as usize)];
-                    let pu = noise_map[(x, (y as isize + y_up_offset) as usize)];
+                    let pl = noise_map[((x as i64 + x_left_offset) as usize, y)];
+                    let pr = noise_map[((x as i64 + x_right_offset) as usize, y)];
+                    let pd = noise_map[(x, (y as i64 + y_down_offset) as usize)];
+                    let pu = noise_map[(x, (y as i64 + y_up_offset) as usize)];
 
                     light_intensity = self.light_source.calc_light_intensity(pc, pl, pr, pd, pu);
                     light_intensity *= self.light_source.brightness;
@@ -243,32 +243,32 @@ impl ImageRenderer {
                 let mut light_intensity;
 
                 if self.light_enabled {
-                    let mut x_left_offset: isize = -1;
-                    let mut x_right_offset: isize = 1;
-                    let mut y_down_offset: isize = -1;
-                    let mut y_up_offset: isize = 1;
+                    let mut x_left_offset: i64 = -1;
+                    let mut x_right_offset: i64 = 1;
+                    let mut y_down_offset: i64 = -1;
+                    let mut y_up_offset: i64 = 1;
 
                     if self.wrap_enabled {
                         if x == 0 {
-                            x_left_offset = width as isize - 1;
+                            x_left_offset = width as i64 - 1;
                             x_right_offset = 1;
-                        } else if x == (width as isize - 1) as usize {
+                        } else if x == (width as i64 - 1) as usize {
                             x_left_offset = -1;
-                            x_right_offset = width as isize - 1;
+                            x_right_offset = width as i64 - 1;
                         }
 
                         if y == 0 {
-                            y_down_offset = height as isize - 1;
+                            y_down_offset = height as i64 - 1;
                             y_up_offset = 1;
-                        } else if y == (height as isize - 1) as usize {
+                        } else if y == (height as i64 - 1) as usize {
                             y_down_offset = -1;
-                            y_up_offset = height as isize - 1;
+                            y_up_offset = height as i64 - 1;
                         }
                     } else {
                         if x == 0 {
                             x_left_offset = 0;
                             x_right_offset = 1;
-                        } else if x == (width as isize - 1) as usize {
+                        } else if x == (width as i64 - 1) as usize {
                             x_left_offset = -1;
                             x_right_offset = 0;
                         }
@@ -276,17 +276,17 @@ impl ImageRenderer {
                         if y == 0 {
                             y_down_offset = 0;
                             y_up_offset = 1;
-                        } else if y == (height as isize - 1) as usize {
+                        } else if y == (height as i64 - 1) as usize {
                             y_down_offset = -1;
                             y_up_offset = 0;
                         }
                     }
 
                     let pc = point;
-                    let pl = noise_map[((x as isize + x_left_offset) as usize, y)];
-                    let pr = noise_map[((x as isize + x_right_offset) as usize, y)];
-                    let pd = noise_map[(x, (y as isize + y_down_offset) as usize)];
-                    let pu = noise_map[(x, (y as isize + y_up_offset) as usize)];
+                    let pl = noise_map[((x as i64 + x_left_offset) as usize, y)];
+                    let pr = noise_map[((x as i64 + x_right_offset) as usize, y)];
+                    let pd = noise_map[(x, (y as i64 + y_down_offset) as usize)];
+                    let pu = noise_map[(x, (y as i64 + y_up_offset) as usize)];
 
                     light_intensity = self.light_source.calc_light_intensity(pc, pl, pr, pd, pu);
                     light_intensity *= self.light_source.brightness;

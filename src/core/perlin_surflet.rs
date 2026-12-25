@@ -22,7 +22,7 @@ where
         }
     }
 
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let floored = corner.numcast().unwrap();
     let distance = point - floored;
 
@@ -30,7 +30,7 @@ where
         ($x:expr, $y:expr) => {
             {
                 let offset = Vector2::new($x, $y);
-                let index = hasher.hash(&(corner + offset).into_array());
+                let index = hasher.hash_u8(&(corner + offset).into_array()) as usize;
                 surflet(index, distance - offset.numcast().unwrap())
             }
         }
@@ -64,7 +64,7 @@ where
         }
     }
 
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let floored = corner.numcast().unwrap();
     let distance = point - floored;
 
@@ -72,7 +72,7 @@ where
         ($x:expr, $y:expr, $z:expr) => {
             {
                 let offset = Vector3::new($x, $y, $z);
-                let index = hasher.hash(&(corner + offset).into_array());
+                let index = hasher.hash_u8(&(corner + offset).into_array()) as usize;
                 surflet(index, distance - offset.numcast().unwrap())
             }
         }
@@ -110,7 +110,7 @@ where
         }
     }
 
-    let corner = point.floor_to_isize();
+    let corner = point.floor_to_i64();
     let floored = corner.numcast().unwrap();
     let distance = point - floored;
 
@@ -118,7 +118,7 @@ where
         ($x:expr, $y:expr, $z:expr, $w:expr) => {
             {
                 let offset = Vector4::new($x, $y, $z, $w);
-                let index = hasher.hash(&(corner + offset).into_array());
+                let index = hasher.hash_u8(&(corner + offset).into_array()) as usize;
                 surflet(index, distance - offset.numcast().unwrap())
             }
         }

@@ -9,7 +9,10 @@ use rand_xorshift::XorShiftRng;
 const TABLE_SIZE: usize = 256;
 
 pub trait NoiseHasher: Send + Sync {
-    fn hash(&self, to_hash: &[isize]) -> usize;
+    fn hash_u8(&self, to_hash: &[i64]) -> u8;
+    fn hash_u16(&self, to_hash: &[i64]) -> u16;
+    fn hash_u32(&self, to_hash: &[i64]) -> u32;
+    fn hash_u64(&self, to_hash: &[i64]) -> u64;
 }
 
 /// A seed table, required by all noise functions.
@@ -53,13 +56,41 @@ impl PermutationTable {
 }
 
 impl NoiseHasher for PermutationTable {
-    fn hash(&self, to_hash: &[isize]) -> usize {
+    fn hash_u8(&self, to_hash: &[i64]) -> u8 {
         let index = to_hash
             .iter()
-            .map(|&a| (a & 0xff) as usize)
-            .reduce(|a, b| self.values[a] as usize ^ b)
-            .unwrap();
-        self.values[index] as usize
+            .flat_map(|&a| a.to_be_bytes())
+            .fold(0, |a, b| self.values[a as usize].wrapping_add(b));
+        self.values[index as usize]
+    }
+
+    fn hash_u16(&self, to_hash: &[i64]) -> u16 {
+        let [a, ..] = to_hash.first().unwrap_or(&0).to_be_bytes();
+        let first = self.hash_u8(to_hash);
+        let second = first.wrapping_add(a);
+        u16::from_be_bytes([first, second])
+    }
+
+    fn hash_u32(&self, to_hash: &[i64]) -> u32 {
+        let [a, b, c, ..] = to_hash.first().unwrap_or(&0).to_be_bytes();
+        let first = self.hash_u8(to_hash);
+        let second = first.wrapping_add(a);
+        let third = self.values[first as usize].wrapping_add(b);
+        let fourth = self.values[first as usize].wrapping_add(c);
+        u32::from_be_bytes([first, second, third, fourth])
+    }
+
+    fn hash_u64(&self, to_hash: &[i64]) -> u64 {
+        let [a, b, c, d, e, f, g, ..] = to_hash.first().unwrap_or(&0).to_be_bytes();
+        let first = self.hash_u8(to_hash);
+        let second = first.wrapping_add(a);
+        let third = self.values[first as usize].wrapping_add(b);
+        let fourth = self.values[first as usize].wrapping_add(c);
+        let fifth = self.values[first as usize].wrapping_add(d);
+        let sixth = self.values[first as usize].wrapping_add(e);
+        let seventh = self.values[first as usize].wrapping_add(f);
+        let eighth = self.values[first as usize].wrapping_add(g);
+        u64::from_be_bytes([first, second, third, fourth, fifth, sixth, seventh, eighth])
     }
 }
 

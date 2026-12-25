@@ -117,8 +117,8 @@ where
 
         // Find the two nearest control points so that we can map their values
         // onto a quadratic curve.
-        let index0 = clamp_index(index_pos as isize - 1, 0, self.control_points.len() - 1);
-        let index1 = clamp_index(index_pos as isize, 0, self.control_points.len() - 1);
+        let index0 = clamp_index(index_pos as i64 - 1, 0, self.control_points.len() - 1);
+        let index1 = clamp_index(index_pos as i64, 0, self.control_points.len() - 1);
 
         // If some control points are missing (which occurs if the value from
         // the source function is greater than the largest input value or less
@@ -146,6 +146,6 @@ where
     }
 }
 
-fn clamp_index(index: isize, min: usize, max: usize) -> usize {
-    index.clamp(min as isize, max as isize) as usize
+fn clamp_index(index: i64, min: usize, max: usize) -> usize {
+    index.clamp(min as i64, max as i64) as usize
 }
